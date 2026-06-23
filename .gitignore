@@ -1,0 +1,48 @@
+# Secrets — never commit these
+.env
+*.env
+.env.*
+!.env.example
+
+# API keys and credentials
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# HuggingFace cache (too large)
+.cache/
+models/
+*.bin
+*.safetensors
+*.gguf
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Docker build artifacts
+*.tar
+*.tar.gz
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Trivy cache
+.trivy/
+
+# Local override compose files (use for personal machine configs)
+docker-compose.override.yml

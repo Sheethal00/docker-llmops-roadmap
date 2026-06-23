@@ -1,0 +1,42 @@
+name: Lint & Validate
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  hadolint:
+    name: Lint Dockerfiles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint all Dockerfiles
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          recursive: true
+          failure-threshold: warning
+
+  validate-compose:
+    name: Validate Compose files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find and validate all compose files
+        run: |
+          find . -name "docker-compose*.yml" | while read f; do
+            echo "Validating $f"
+            docker compose -f "$f" config --quiet && echo "✅ $f is valid" || echo "❌ $f failed"
+          done
+
+  check-secrets:
+    name: Check for hardcoded secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan for secrets with Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
